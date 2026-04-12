@@ -1,0 +1,343 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:#1a1040;color:#fff;font-family:'Exo 2',sans-serif;overflow-x:hidden}
+.page{display:none}
+.page.active{display:block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* NAV — full width logo bar */
+nav{background:#0d0820;border-bottom:2px solid #7c3aed;position:sticky;top:0;z-index:100}
+.nav-top{padding:0 1.5rem;height:54px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:1rem;font-weight:900;letter-spacing:1px;color:#fff}
+.logo-sq{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-sq svg{width:16px;height:16px}
+.nav-links{display:flex;gap:.2rem}
+.nt{padding:.38rem .9rem;font-size:.75rem;font-weight:700;color:#8b87b8;cursor:pointer;border-radius:6px;transition:all .15s;letter-spacing:.3px}
+.nt:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nt.on{background:#7c3aed;color:#fff}
+
+/* HERO — full width banner below nav */
+.hero-banner{position:relative;overflow:hidden;border-bottom:1px solid #2a2060}
+.hb-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d0820 0%,#1a0535 40%,#0a1030 100%)}
+.hb-glow1{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);width:500px;height:350px;border-radius:50%;background:radial-gradient(ellipse,rgba(124,58,237,.28),transparent 65%);pointer-events:none}
+.hb-glow2{position:absolute;right:10%;top:20%;width:280px;height:280px;border-radius:50%;background:radial-gradient(ellipse,rgba(236,72,153,.18),transparent 65%);pointer-events:none}
+
+/* top part: art left, info right */
+.hb-main{position:relative;z-index:2;display:grid;grid-template-columns:1fr 320px;min-height:300px}
+.hb-art{display:flex;align-items:center;justify-content:center;padding:2.5rem 2rem}
+.hb-art-visual{text-align:center}
+.hb-art-visual svg{width:140px;height:140px;filter:drop-shadow(0 0 28px rgba(124,58,237,.45))}
+.hb-art-title{font-size:2.5rem;font-weight:900;letter-spacing:-1px;line-height:.95;margin-top:.6rem;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hb-info{background:rgba(10,8,25,.82);border-left:2px solid #7c3aed;padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem}
+.hb-studio{font-size:.58rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#7c3aed}
+.hb-title{font-size:1.45rem;font-weight:900;line-height:1.15}
+.hb-desc{font-size:.8rem;color:#9d99cc;line-height:1.65}
+.hb-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#10b981;font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.22rem .65rem;border-radius:20px;width:fit-content}
+.bdot{width:5px;height:5px;border-radius:50%;background:#10b981;animation:pulse 2s ease-in-out infinite}
+.hb-btn{background:#7c3aed;color:#fff;padding:.55rem 1.2rem;font-size:.78rem;font-weight:700;border-radius:6px;border:none;cursor:pointer;font-family:'Exo 2',sans-serif;width:fit-content;transition:opacity .15s}
+.hb-btn:hover{opacity:.85}
+
+/* WIR MACHEN */
+.wir-section{background:#150f35;border-top:1px solid #2a2060;border-bottom:1px solid #2a2060;padding:2rem 1.5rem}
+.wir-title{text-align:center;font-size:1.5rem;font-weight:900;letter-spacing:1px;margin-bottom:1.5rem;text-transform:uppercase}
+.wir-title span{color:#06b6d4}
+.wir-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+.wir-card{border-radius:12px;padding:1.4rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .2s}
+.wir-card:hover{transform:translateY(-3px)}
+.wir-card.c1{background:#3d2a7a}
+.wir-card.c2{background:#1a6b6b}
+.wir-card.c3{background:#5a2a7a}
+.wir-card.c4{background:#1a5a7a}
+.wir-icon{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.wir-icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wir-card h3{font-size:.88rem;font-weight:800}
+.wir-card p{font-size:.73rem;color:rgba(255,255,255,.62);line-height:1.6;flex:1}
+.wir-btn{display:inline-block;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.68rem;font-weight:700;padding:.38rem .85rem;border-radius:6px;cursor:pointer;transition:background .15s;text-align:center}
+.wir-btn:hover{background:rgba(255,255,255,.15)}
+
+/* SPIELE */
+.spiele-section{padding:1.5rem}
+.spiele-title{font-size:1.3rem;font-weight:900;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:.5px}
+.spiele-title span{color:#ec4899}
+.spiele-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.spiel-card{border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .2s;position:relative}
+.spiel-card:hover{transform:translateY(-4px)}
+.spiel-art{height:200px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.sa-god{background:linear-gradient(160deg,#2d0a5e,#0a1a45,#1a0a30)}
+.sa-locked{background:linear-gradient(160deg,#1a1535,#0d0d20)}
+.sa-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(124,58,237,.4),transparent 60%)}
+.sa-glow-pink{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(236,72,153,.3),transparent 55%)}
+.sa-art-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);opacity:.8}
+.sa-art-icon svg{width:64px;height:64px}
+.sa-bottom{position:relative;z-index:2;width:100%;padding:.75rem;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
+.sa-name{font-size:.85rem;font-weight:800;margin-bottom:.15rem}
+.sa-sub{font-size:.65rem;color:rgba(255,255,255,.55)}
+.sa-arrow{position:absolute;bottom:.75rem;right:.75rem;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.sa-badge{position:absolute;top:.6rem;left:.6rem;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#10b981;font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .5rem;border-radius:10px;display:flex;align-items:center;gap:4px}
+
+/* STUDIO PAGE */
+.about-section{display:grid;grid-template-columns:1fr 1fr;min-height:300px}
+.about-img{background:linear-gradient(135deg,#0d0820,#1a0a40,#0d1a45);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(124,58,237,.35),transparent 65%)}
+.about-img-glow2{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(236,72,153,.2),transparent 55%)}
+.about-text{background:#120d30;padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center}
+.section-label{font-size:.62rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#7c3aed;margin-bottom:.9rem}
+.about-text h2{font-size:1.8rem;font-weight:900;margin-bottom:1rem;line-height:1.2}
+.about-text p{font-size:.86rem;color:#9d99cc;line-height:1.8;margin-bottom:1.5rem}
+.stats-row{display:flex;gap:2rem}
+.stat-n{font-size:2rem;font-weight:900;color:#06b6d4;line-height:1}
+.stat-l{font-size:.62rem;font-weight:700;color:#6b6890;letter-spacing:1px;text-transform:uppercase;margin-top:.2rem}
+
+/* CONTACT */
+.contact-header{background:linear-gradient(135deg,#0d0820,#1a0a40);padding:2.5rem 1.5rem;border-bottom:2px solid #7c3aed}
+.contact-header h2{font-size:2rem;font-weight:900;letter-spacing:-.5px}
+.contact-header h2 span{color:#06b6d4}
+.contact-list{padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;max-width:580px}
+.cc{background:#1e1a45;border:1px solid #2a2060;border-radius:12px;padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;transition:border-color .15s}
+.cc:hover{border-color:#7c3aed}
+.cc-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6b6890;margin-bottom:.3rem}
+.cc-val{font-size:.92rem;font-weight:700}
+.cc-val a{color:#06b6d4;text-decoration:none}
+.cc-icon{width:36px;height:36px;border-radius:8px;background:rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-icon svg{width:17px;height:17px;stroke:#a78bfa;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+footer{border-top:1px solid #2a2060;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#6b6890;font-weight:600}
+.fl{display:flex;align-items:center;gap:7px;color:#fff;font-weight:800;font-size:.85rem}
+.fl-sq{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#7c3aed,#06b6d4)}
+
+@media(max-width:640px){
+  .hb-main,.about-section{grid-template-columns:1fr}
+  .hb-info,.about-img{display:none}
+  .wir-cards{grid-template-columns:1fr 1fr}
+  .spiele-grid{grid-template-columns:1fr 1fr}
+  .nav-top{padding:0 .75rem}
+  .nt{padding:.35rem .6rem;font-size:.68rem}
+}
+</style>
+
+<nav>
+  <div class="nav-top">
+    <div class="logo" onclick="go('home')">
+      <div class="logo-sq">
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M8 11C5.5 11 4 8 5 5.5C6 3 8 2.5 10 3.5C11.5 4.2 12 6.5 10.5 7.5C9.8 8 8.5 8 8 7" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="10.5" cy="4" r="1" fill="white"/>
+          <path d="M12 3.5L14.5 2.5M12 4.3L15 4.3" stroke="white" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M6.5 11L6 14M8 11.2L8 14.5M9.5 11L11 14" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      Canary Games
+    </div>
+    <div class="nav-links">
+      <div class="nt on" id="t-home" onclick="go('home')">Home</div>
+      <div class="nt" id="t-studio" onclick="go('studio')">Studio</div>
+      <div class="nt" id="t-games" onclick="go('games')">Spiele</div>
+      <div class="nt" id="t-contact" onclick="go('contact')">Kontakt</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+
+  <div class="hero-banner">
+    <div class="hb-bg"></div>
+    <div class="hb-glow1"></div>
+    <div class="hb-glow2"></div>
+    <div class="hb-main">
+      <div class="hb-art">
+        <div class="hb-art-visual">
+          <svg viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="70" r="66" stroke="rgba(124,58,237,.3)" stroke-width="1"/>
+            <circle cx="70" cy="70" r="48" stroke="rgba(6,182,212,.2)" stroke-width="1"/>
+            <circle cx="70" cy="70" r="30" stroke="rgba(236,72,153,.15)" stroke-width="1"/>
+            <path d="M70 88C52 88 44 74 49 63C54 52 63 50 71 54C77 57 78 67 72 73C69 76 63 76 60 73" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="73" cy="53" r="5.5" fill="#06b6d4"/>
+            <path d="M80 49L92 43M80 52L94 52" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M62 88L59 104M70 88.5L70 106M78 88L82 104" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div class="hb-art-title">CANARY<br>GAMES</div>
+        </div>
+      </div>
+      <div class="hb-info">
+        <div class="hb-studio">Indie Game Studio · 2025</div>
+        <div class="hb-title">Wir entwickeln Spiele die begeistern</div>
+        <p class="hb-desc">Zwei Entwickler, eine Leidenschaft. Wir bauen Spiele die Spaß machen, überraschen und unvergesslich sind.</p>
+        <div class="hb-badge"><span class="bdot"></span>Aktiv in Entwicklung</div>
+        <button class="hb-btn" onclick="go('games')">Spiele entdecken →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wir-section">
+    <div class="wir-title">WAS WIR <span>MACHEN</span></div>
+    <div class="wir-cards">
+      <div class="wir-card c1">
+        <div class="wir-icon"><svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 11h.01M17 13h.01"/><rect x="2" y="7" width="20" height="12" rx="2"/></svg></div>
+        <h3>Spielentwicklung</h3>
+        <p>Wir entwickeln kreative Indie-Spiele für PC und weitere Plattformen.</p>
+        <div class="wir-btn">Mehr erfahren</div>
+      </div>
+      <div class="wir-card c2">
+        <div class="wir-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        <h3>Game Design</h3>
+        <p>Durchdachtes Gameplay mit klaren Mechaniken und echten Konsequenzen.</p>
+        <div class="wir-btn">Mehr erfahren</div>
+      </div>
+      <div class="wir-card c3">
+        <div class="wir-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>Indie Studio</h3>
+        <p>Klein, fokussiert und unabhängig — wir entscheiden selbst was wir bauen.</p>
+        <div class="wir-btn">Mehr erfahren</div>
+      </div>
+      <div class="wir-card c4">
+        <div class="wir-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Kreativität</h3>
+        <p>Jedes Spiel ist einzigartig — mit eigenem Stil und eigener Atmosphäre.</p>
+        <div class="wir-btn">Mehr erfahren</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spiele-section">
+    <div class="spiele-title">UNSERE <span>SPIELE</span></div>
+    <div class="spiele-grid">
+      <div class="spiel-card">
+        <div class="spiel-art sa-god">
+          <div class="sa-glow"></div><div class="sa-glow-pink"></div>
+          <div class="sa-art-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 42C22 42 17 33 20 25C23 17 29 15 35 18C39 20 40 27 36 31C34 33 30 33 28 31" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="36" cy="18" r="3.5" fill="#06b6d4"/>
+              <path d="M41 15L50 11M41 17L52 17" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28 42L26 52M32 42.5L32 53M36 42L39 52" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sa-badge"><span class="bdot"></span>In Dev</div>
+          <div class="sa-bottom"><div class="sa-name">Guide or Die</div><div class="sa-sub">Indie · Action</div></div>
+          <div class="sa-arrow">→</div>
+        </div>
+      </div>
+      <div class="spiel-card" style="opacity:.25;cursor:not-allowed">
+        <div class="spiel-art sa-locked">
+          <div class="sa-bottom"><div class="sa-name" style="color:rgba(255,255,255,.2)">Bald...</div><div class="sa-sub" style="color:rgba(255,255,255,.1)">Unangekündigt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="fl"><div class="fl-sq"></div>Canary Games</div><span>© 2025 · Indie Game Studio</span></footer>
+</div>
+
+<!-- STUDIO -->
+<div id="page-studio" class="page">
+  <div class="about-section">
+    <div class="about-img">
+      <div class="about-img-glow"></div><div class="about-img-glow2"></div>
+      <div style="position:relative;z-index:2;text-align:center;padding:2rem">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="57" stroke="rgba(124,58,237,.4)" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="40" stroke="rgba(6,182,212,.25)" stroke-width="1"/>
+          <path d="M60 76C46 76 40 65 44 55C48 45 56 43 63 47C68 49.5 69 58 64 63C61.5 65.5 56.5 65.5 54 63" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="64" cy="46" r="4.5" fill="#06b6d4"/>
+          <path d="M70 43L80 39M70 46L82 46" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+          <path d="M54 76L52 87M60 76.5L60 88M66 76L69 87" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:1.1rem;font-weight:900;margin-top:.75rem;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Canary Games</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Über uns</div>
+      <h2>Wir sind<br>Canary Games.</h2>
+      <p>Ein unabhängiges Zwei-Mann-Studio, gegründet 2025. Große Ideen brauchen keine großen Teams — nur echte Leidenschaft. Unser erstes Spiel <strong style="color:#06b6d4">Guide or Die</strong> ist der Beweis.</p>
+      <div class="stats-row">
+        <div><div class="stat-n">2</div><div class="stat-l">Entwickler</div></div>
+        <div><div class="stat-n">1</div><div class="stat-l">Spiel</div></div>
+        <div><div class="stat-n">2025</div><div class="stat-l">Gegründet</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wir-section" style="background:#120d30">
+    <div class="wir-title">DAS <span>TEAM</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:460px;margin:0 auto">
+      <div style="background:#1e1a45;border:1px solid #2a2060;border-radius:12px;padding:1.5rem;text-align:center">
+        <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;margin:0 auto .7rem">D1</div>
+        <div style="font-size:.9rem;font-weight:800;margin-bottom:.2rem">Developer 1</div>
+        <div style="font-size:.7rem;color:#6b6890">Game Design & Code</div>
+      </div>
+      <div style="background:#1e1a45;border:1px solid #2a2060;border-radius:12px;padding:1.5rem;text-align:center">
+        <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#ec4899,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;margin:0 auto .7rem">D2</div>
+        <div style="font-size:.9rem;font-weight:800;margin-bottom:.2rem">Developer 2</div>
+        <div style="font-size:.7rem;color:#6b6890">Art & Code</div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="fl"><div class="fl-sq"></div>Canary Games</div><span>© 2025 · Indie Game Studio</span></footer>
+</div>
+
+<!-- GAMES -->
+<div id="page-games" class="page">
+  <div style="background:linear-gradient(135deg,#0d0820,#1a0a40);padding:2.5rem 1.5rem;border-bottom:2px solid #7c3aed">
+    <div class="section-label">Portfolio</div>
+    <div style="font-size:2rem;font-weight:900;letter-spacing:-.5px">Unsere <span style="color:#a78bfa">Spiele</span></div>
+  </div>
+  <div class="spiele-section">
+    <div class="spiele-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+      <div class="spiel-card">
+        <div class="spiel-art sa-god" style="height:240px">
+          <div class="sa-glow"></div><div class="sa-glow-pink"></div>
+          <div class="sa-art-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 42C22 42 17 33 20 25C23 17 29 15 35 18C39 20 40 27 36 31C34 33 30 33 28 31" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="36" cy="18" r="3.5" fill="#06b6d4"/>
+              <path d="M41 15L50 11M41 17L52 17" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28 42L26 52M32 42.5L32 53M36 42L39 52" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sa-badge"><span class="bdot"></span>In Entwicklung</div>
+          <div class="sa-bottom"><div class="sa-name">Guide or Die</div><div class="sa-sub">Führe oder stirb — echte Konsequenzen.</div></div>
+          <div class="sa-arrow">→</div>
+        </div>
+      </div>
+      <div class="spiel-card" style="opacity:.25;cursor:not-allowed">
+        <div class="spiel-art sa-locked" style="height:240px">
+          <div class="sa-bottom"><div class="sa-name" style="color:rgba(255,255,255,.2)">Bald...</div><div class="sa-sub" style="color:rgba(255,255,255,.1)">Nächstes Projekt.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="fl"><div class="fl-sq"></div>Canary Games</div><span>© 2025 · Indie Game Studio</span></footer>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="contact-header">
+    <div class="section-label">Kontakt</div>
+    <h2>Sag <span>Hallo.</span></h2>
+  </div>
+  <div class="contact-list">
+    <div class="cc">
+      <div><div class="cc-label">E-Mail</div><div class="cc-val"><a href="mailto:contact@canary-games.com">contact@canary-games.com</a></div></div>
+      <div class="cc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
+    </div>
+    <div class="cc">
+      <div><div class="cc-label">Studio</div><div class="cc-val">Canary Games</div></div>
+      <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    </div>
+    <div class="cc">
+      <div><div class="cc-label">Typ</div><div class="cc-val">Indie · 2-Mann-Team</div></div>
+      <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+    </div>
+  </div>
+  <footer><div class="fl"><div class="fl-sq"></div>Canary Games</div><span>© 2025 · Indie Game Studio</span></footer>
+</div>
+
+<script>
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('on'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('t-'+p).classList.add('on');
+}
+</script>
